@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fit für die Lateinarbeit · Lektion 12–13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<style>
+[hidden]{display:none!important}
+body{margin:0}
+:root{
+  --bg:#F1F5F4; --surface:#FFFFFF; --ink:#17272A; --muted:#566A6D; --line:#D3DEDC;
+  --accent:#0D6767; --accent-ink:#FFFFFF; --sel:#D8EEEC; --sand:#B07A1E; --gold:#9A6A12;
+  --good:#24724A; --good-bg:#E0F1E7; --bad:#A93434; --bad-bg:#F7E2E0;
+  --f-latin:"Spectral", Georgia, "Times New Roman", serif;
+  --f-ui:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0E1A1B; --surface:#152427; --ink:#E4EDED; --muted:#98AEB0; --line:#2A3D40;
+  --accent:#55B8B4; --accent-ink:#05201F; --sel:#1C3B3C; --sand:#DDA94E; --gold:#E2B45C;
+  --good:#71C994; --good-bg:#163126; --bad:#EA8E88; --bad-bg:#3A1F1E; color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.5;padding-inline:16px;padding-block:20px 40px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-family:var(--f-latin);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1;margin:2px 0 0;text-wrap:balance}
+.ki{font-size:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lbl{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media (max-width:620px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{font:inherit;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);padding:8px 10px;cursor:pointer;font-size:.9rem;line-height:1.25;display:flex;gap:8px;align-items:flex-start}
+.sec b{font-family:var(--f-latin);font-size:1.05rem;color:var(--accent)}
+.sec[aria-pressed="true"]{border-color:var(--accent);background:var(--sel);font-weight:700}
+.sec .dots{margin-left:auto;font-size:.8rem;color:var(--good);white-space:nowrap}
+.segX{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:3px;gap:3px}
+.seg button{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;padding:8px 6px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.seg button.profi{color:var(--gold);font-weight:700}
+.seg button.profi[aria-pressed="true"]{background:var(--gold);color:#fff}
+.seg button.done::after{content:" ✓"}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--sel);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3.5vw,28px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.info{font-size:.92rem;color:var(--muted);margin:0}
+.info.profi{color:var(--gold);font-weight:700}
+.sent{font-family:var(--f-latin);font-size:clamp(1.3rem,3.6vw,1.65rem);line-height:1.9;display:flex;flex-wrap:wrap;gap:2px 6px}
+.w{font:inherit;color:inherit;background:transparent;border:1.5px solid transparent;border-radius:6px;padding:0 4px;margin:0}
+button.w{cursor:pointer;border-color:var(--line);background:var(--bg)}
+button.w:hover{border-color:var(--accent)}
+.w.hl{border-bottom:3px solid var(--sand);border-radius:0;font-weight:700}
+.w.sel{border-color:var(--accent);background:var(--sel)}
+.w.right{border-color:var(--good);background:var(--good-bg)}
+.w.wrong{border-color:var(--bad);background:var(--bad-bg);text-decoration:line-through}
+.w.missed{border-color:var(--good);border-style:dashed}
+sup{font-size:.6em}
+.notes{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.notes .latin{font-family:var(--f-latin);font-weight:600;color:var(--ink)}
+.q{font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{font:inherit;font-size:.93rem;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:7px 12px;cursor:pointer}
+.opt.right{border-color:var(--good);background:var(--good-bg);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.done-steps{display:flex;flex-direction:column;gap:2px;font-size:.88rem;color:var(--muted)}
+.done-steps .ok{color:var(--good)} .done-steps .no{color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:10px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.fb{border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.fb.ok{background:var(--good-bg);border-left:4px solid var(--good)}
+.fb.no{background:var(--bad-bg);border-left:4px solid var(--bad)}
+.fb.neutral{background:var(--sel);border-left:4px solid var(--accent)}
+.fb .tr{font-style:italic}
+.miss{color:var(--bad);font-weight:700}
+.hint{font-size:.88rem;color:var(--muted)}
+.latin{font-family:var(--f-latin);font-weight:600}
+.big{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.15;border-bottom:3px solid var(--sand);display:inline-block;padding-bottom:2px;overflow-wrap:anywhere}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-weight:700;font-size:.92rem}
+.field small{color:var(--muted);font-size:.82rem}
+input[type=text]{font:inherit;font-size:1.05rem;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+input.ok{border-color:var(--good);background:var(--good-bg)} input.no{border-color:var(--bad);background:var(--bad-bg)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 11px;cursor:pointer;min-height:46px;overflow-wrap:anywhere;font-size:.93rem}
+.tile.lat{font-family:var(--f-latin);font-weight:600;font-size:1.02rem}
+.tile.sel{border-color:var(--accent);background:var(--sel)}
+.tile.done{border-color:var(--good);background:var(--good-bg);opacity:.75;cursor:default}
+.tile.err{border-color:var(--bad);background:var(--bad-bg)}
+.score{font-family:var(--f-latin);font-size:2.4rem;font-weight:700;line-height:1}
+.summary ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;max-width:68ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Lektion 12 und 13 · Übungen zur Checkliste</div>
+      <h1>Fit für die Lateinarbeit</h1>
+    </div>
+    <span class="ki">Aufgaben mit KI erstellt</span>
+  </header>
+  <div><div class="lbl" style="margin-bottom:6px">Bereich der Checkliste</div><nav class="secs" id="secs"></nav></div>
+  <div class="chips" id="sub"></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Die Sätze werden in jedem Bereich nach und nach schwerer; die letzten gehen über die Anforderungen der Arbeit hinaus. Dieser Trainer und alle Aufgaben wurden mit KI (Claude) erstellt. Grundlage sind das Textlexikon zu Lektion 12 und die Lernwörter von Lektion 13 auf S. 162; Wörter von S. 163 werden unter dem Satz angegeben. Wenn dir eine Lösung falsch vorkommt, sag deiner Lehrkraft Bescheid. Längezeichen musst du nicht eintippen.</footer>
+</div>
+<script>
+const VOCAB12 = [{"l": "accūsāre", "f": "accūsō, accūsāvī", "m": "anklagen, beschuldigen", "k": "12", "r": ["accūsō", "accūsāvī"]}, {"l": "ad", "f": "Präp. m. Akk.", "m": "zu, bei, nach", "k": "2", "r": ["Akk"]}, {"l": "adesse", "f": "adsum, adfuī", "m": "da sein, helfen", "k": "1. 9", "r": ["adsum", "adfuī"]}, {"l": "adhūc", "f": "Adv.", "m": "bis jetzt, (immer) noch", "k": "4", "r": []}, {"l": "aedēs", "f": "aedium f Pl.", "m": "das Haus, das Gebäude", "k": "7", "r": ["aedium", "f"]}, {"l": "alius", "f": "alia, aliud", "m": "ein anderer", "k": "11", "r": ["alia", "aliud"]}, {"l": "amāre", "f": "amō, amāvī", "m": "lieben, gernhaben", "k": "1", "r": ["amō", "amāvī"]}, {"l": "ante", "f": "Präp. m. Akk.", "m": "vor", "k": "2", "r": ["Akk"]}, {"l": "appellāre", "f": "appellō, appellāvī", "m": "rufen, anrufen, nennen", "k": "12", "r": ["appellō", "appellāvī"]}, {"l": "audīre", "f": "audiō, audīvī", "m": "hören", "k": "2. 8", "r": ["audiō", "audīvī"]}, {"l": "aurum", "f": "aurī n", "m": "das Gold", "k": "12", "r": ["aurī", "n"]}, {"l": "capere", "f": "capiō, cēpī", "m": "nehmen, ergreifen, erobern", "k": "7. 11", "r": ["capiō", "cēpī"]}, {"l": "certē", "f": "Adv.", "m": "gewiss, sicherlich", "k": "3", "r": []}, {"l": "circumvenīre", "f": "circumveniō, circumvēnī", "m": "umringen, umzingeln", "k": "9", "r": ["circumveniō", "circumvēnī"]}, {"l": "clārus", "f": "clāra, clārum", "m": "klar, hell, berühmt", "k": "12", "r": ["clāra", "clārum"]}, {"l": "crīmen", "f": "crīminis n", "m": "die Beschuldigung, das Verbrechen, der Vorwurf", "k": "12", "r": ["crīminis", "n"]}, {"l": "cum", "f": "Präp. m. Abl.", "m": "mit, zusammen mit", "k": "4", "r": ["Abl"]}, {"l": "cūrāre", "f": "cūrō, cūrāvī m. Akk.", "m": "sorgen für, sich kümmern um, pflegen", "k": "12", "r": ["cūrō", "cūrāvī"]}, {"l": "dē", "f": "Präp. m. Abl.", "m": "über; von, von … her, von … herab", "k": "4", "r": ["Abl"]}, {"l": "dēbēre", "f": "dēbeō, dēbuī", "m": "müssen, sollen, schulden", "k": "1. 9", "r": ["dēbeō", "dēbuī"]}, {"l": "dēcernere", "f": "dēcernō, dēcrēvī", "m": "beschließen, entscheiden", "k": "12", "r": ["dēcernō", "dēcrēvī"]}, {"l": "dēlectāre", "f": "dēlectō, dēlectāvī", "m": "erfreuen, Freude machen", "k": "6", "r": ["dēlectō", "dēlectāvī"]}, {"l": "dīcere", "f": "dīcō, dīxī", "m": "sagen, sprechen", "k": "5. 11", "r": ["dīcō", "dīxī"]}, {"l": "dīmittere", "f": "dīmittō, dīmīsī", "m": "aufgeben, entlassen, wegschicken", "k": "12", "r": ["dīmittō", "dīmīsī"]}, {"l": "dominus", "f": "dominī m", "m": "der Herr", "k": "1", "r": ["dominī", "m"]}, {"l": "dōnum", "f": "dōnī n", "m": "das Geschenk", "k": "12", "r": ["dōnī", "n"]}, {"l": "dubitāre", "f": "dubitō, dubitāvī m. Inf.", "m": "zögern, zweifeln", "k": "6", "r": ["dubitō", "dubitāvī"]}, {"l": "esse", "f": "sum, fuī", "m": "sein, sich befinden", "k": "1. 8", "r": ["sum", "fuī"]}, {"l": "et", "f": "–", "m": "und, auch", "k": "1", "r": []}, {"l": "et … et", "f": "–", "m": "sowohl … als auch", "k": "10", "r": []}, {"l": "exemplum", "f": "exemplī n", "m": "das Beispiel, das Vorbild", "k": "12", "r": ["exemplī", "n"]}, {"l": "facere", "f": "faciō, fēcī", "m": "machen, tun, handeln", "k": "7. 11", "r": ["faciō", "fēcī"]}, {"l": "factum", "f": "factī n", "m": "die Handlung, die Tat, die Tatsache", "k": "12", "r": ["factī", "n"]}, {"l": "falsus", "f": "falsa, falsum", "m": "falsch", "k": "12", "r": ["falsa", "falsum"]}, {"l": "fuga", "f": "fugae f", "m": "die Flucht", "k": "4", "r": ["fugae", "f"]}, {"l": "gaudēre", "f": "gaudeō m. Abl.", "m": "sich freuen, sich freuen über etw.", "k": "1. 4", "r": ["gaudeō"]}, {"l": "gladius", "f": "gladiī m", "m": "das Schwert", "k": "4", "r": ["gladiī", "m"]}, {"l": "habēre", "f": "habeō, habuī", "m": "haben, halten", "k": "8", "r": ["habeō", "habuī"]}, {"l": "hostis", "f": "hostis m (Gen. Pl. -ium)", "m": "der Feind, der Landesfeind", "k": "8", "r": ["hostis", "m"]}, {"l": "iam", "f": "Adv.", "m": "schon, bereits, nun", "k": "2", "r": []}, {"l": "imperātor", "f": "imperātōris m", "m": "der Befehlshaber, der Feldherr, der Kaiser", "k": "12", "r": ["imperātōris", "m"]}, {"l": "in", "f": "Präp. m. Abl.", "m": "in, an, auf, bei (wo?)", "k": "4", "r": ["Abl"]}, {"l": "iniūria", "f": "iniūriae f", "m": "das Unrecht, die Gewalttat, die Beleidigung", "k": "4", "r": ["iniūriae", "f"]}, {"l": "inquam", "f": "(3. Pers. Sg. inquit)", "m": "sage ich, sagte ich", "k": "10", "r": []}, {"l": "līberī", "f": "līberōrum m Pl.", "m": "die Kinder", "k": "6", "r": ["līberōrum", "m"]}, {"l": "licet", "f": "licuit", "m": "es ist erlaubt, es ist möglich", "k": "12", "r": ["licuit"]}, {"l": "magnus", "f": "magna, magnum", "m": "groß, bedeutend", "k": "10", "r": ["magna", "magnum"]}, {"l": "manēre", "f": "maneō, mānsī", "m": "bleiben", "k": "4. 11", "r": ["maneō", "mānsī"]}, {"l": "mē", "f": "Akk.", "m": "mich", "k": "5", "r": []}, {"l": "mihi", "f": "Dat.", "m": "mir, für mich", "k": "8", "r": []}, {"l": "mīles", "f": "mīlitis m", "m": "der Soldat", "k": "11", "r": ["mīlitis", "m"]}, {"l": "multa", "f": "multōrum n Pl.", "m": "viel, vieles", "k": "10", "r": ["multōrum", "n"]}, {"l": "multus", "f": "multa, multum", "m": "viel", "k": "10", "r": ["multa", "multum"]}, {"l": "nam", "f": "–", "m": "denn, nämlich", "k": "5", "r": []}, {"l": "narrāre", "f": "narrō, narrāvī", "m": "erzählen", "k": "2", "r": ["narrō", "narrāvī"]}, {"l": "necāre", "f": "necō, necāvī", "m": "töten", "k": "3", "r": ["necō", "necāvī"]}, {"l": "neque … neque", "f": "–", "m": "weder … noch", "k": "12", "r": []}, {"l": "nēscīre", "f": "nēsciō, nēscīvī", "m": "nicht wissen, nicht kennen, nicht verstehen", "k": "12", "r": ["nēsciō", "nēscīvī"]}, {"l": "nōn", "f": "–", "m": "nicht", "k": "1", "r": []}, {"l": "nōn iam", "f": "–", "m": "nicht mehr", "k": "2", "r": []}, {"l": "nunc", "f": "Adv.", "m": "jetzt, nun", "k": "1", "r": []}, {"l": "patria", "f": "patriae f", "m": "die Heimat", "k": "9", "r": ["patriae", "f"]}, {"l": "pāx", "f": "pācis f", "m": "der Frieden", "k": "12", "r": ["pācis", "f"]}, {"l": "pecūnia", "f": "pecūniae f", "m": "das Geld, das Vermögen", "k": "12", "r": ["pecūniae", "f"]}, {"l": "perīculum", "f": "perīculī n", "m": "die Gefahr", "k": "8", "r": ["perīculī", "n"]}, {"l": "Poenus", "f": "Poena, Poenum", "m": "punisch, karthagisch; Subst. der Punier, der Karthager", "k": "12", "r": ["Poena", "Poenum"]}, {"l": "populus", "f": "populī m", "m": "das Volk", "k": "1", "r": ["populī", "m"]}, {"l": "posse", "f": "possum, potuī", "m": "können", "k": "8", "r": ["possum", "potuī"]}, {"l": "posteā", "f": "Adv.", "m": "nachher, später", "k": "9", "r": []}, {"l": "postquam", "f": "Subj. m. Perf.", "m": "nachdem", "k": "11", "r": []}, {"l": "postrēmō", "f": "Adv.", "m": "schließlich", "k": "9", "r": []}, {"l": "prō", "f": "Präp. m. Abl.", "m": "vor; anstelle von, für", "k": "7", "r": ["Abl"]}, {"l": "proelium", "f": "proeliī n", "m": "der Kampf, die Schlacht", "k": "9", "r": ["proeliī", "n"]}, {"l": "puer", "f": "puerī m", "m": "der Junge", "k": "6", "r": ["puerī", "m"]}, {"l": "-que", "f": "angehängt", "m": "und", "k": "4", "r": []}, {"l": "quī", "f": "quae, quod", "m": "welcher, welche, welches; der, die, das", "k": "12", "r": ["quae", "quod"]}, {"l": "quia", "f": "Subj.", "m": "weil", "k": "12", "r": []}, {"l": "relinquere", "f": "relinquō, relīquī", "m": "verlassen, zurücklassen", "k": "5. 11", "r": ["relinquō", "relīquī"]}, {"l": "respondēre", "f": "respondeō, respondī", "m": "antworten", "k": "5. 12", "r": ["respondeō", "respondī"]}, {"l": "rēx", "f": "rēgis m", "m": "der König", "k": "10", "r": ["rēgis", "m"]}, {"l": "Rōmānus", "f": "Rōmāna, Rōmānum", "m": "römisch; Subst. der Römer", "k": "9. 10", "r": ["Rōmāna", "Rōmānum"]}, {"l": "salūs", "f": "salūtis f", "m": "die Gesundheit, die Rettung, das Glück, der Gruß", "k": "5", "r": ["salūtis", "f"]}, {"l": "scīre", "f": "sciō, scīvī", "m": "wissen, kennen", "k": "3", "r": ["sciō", "scīvī"]}, {"l": "sed", "f": "–", "m": "aber, sondern", "k": "1", "r": []}, {"l": "semper", "f": "Adv.", "m": "immer", "k": "2", "r": []}, {"l": "senātor", "f": "senātōris m", "m": "der Senator", "k": "2", "r": ["senātōris", "m"]}, {"l": "sōlus", "f": "sōla, sōlum", "m": "allein, einzig", "k": "12", "r": ["sōla", "sōlum"]}, {"l": "studēre", "f": "studeō, studuī m. Dat.", "m": "sich beschäftigen (mit), sich bemühen (um), streben nach", "k": "12", "r": ["studeō", "studuī"]}, {"l": "superāre", "f": "superō, superāvī", "m": "besiegen, überwinden, übertreffen", "k": "12", "r": ["superō", "superāvī"]}, {"l": "suus", "f": "sua, suum", "m": "sein, ihr", "k": "11", "r": ["sua", "suum"]}, {"l": "tē", "f": "Akk.", "m": "dich", "k": "5", "r": []}, {"l": "terrēre", "f": "terreō, terruī", "m": "erschrecken", "k": "10", "r": ["terreō", "terruī"]}, {"l": "tum", "f": "Adv.", "m": "da, dann, damals", "k": "3", "r": []}, {"l": "uxor", "f": "uxōris f", "m": "die Ehefrau, die Gattin", "k": "5", "r": ["uxōris", "f"]}, {"l": "velle", "f": "volō, voluī", "m": "wollen", "k": "5. 8", "r": ["volō", "voluī"]}, {"l": "venīre", "f": "veniō, vēnī", "m": "kommen", "k": "1. 11", "r": ["veniō", "vēnī"]}, {"l": "vērō", "f": "Adv.", "m": "aber, in der Tat", "k": "12", "r": []}, {"l": "vidēre", "f": "videō, vīdī", "m": "sehen", "k": "1. 11", "r": ["videō", "vīdī"]}, {"l": "vincere", "f": "vincō, vīcī", "m": "siegen, besiegen, übertreffen", "k": "11", "r": ["vincō", "vīcī"]}, {"l": "virtūs", "f": "virtūtis f", "m": "die Tapferkeit, die Tüchtigkeit, die Vortrefflichkeit, die Leistung", "k": "12", "r": ["virtūtis", "f"]}, {"l": "vīta", "f": "vītae f", "m": "das Leben, die Lebensweise", "k": "12", "r": ["vītae", "f"]}, {"l": "vocāre", "f": "vocō, vocāvī", "m": "rufen, nennen, bezeichnen als (m. dopp. Akk.)", "k": "2. 11", "r": ["vocō", "vocāvī"]}];
+const L13 = [
+ {"l":"ingēns","f":"ingentis","m":"gewaltig, riesig, ungeheuer","k":"13","r":["ingentis"]},
+ {"l":"numerus","f":"numerī m","m":"die Zahl, die Menge","k":"13","r":["numerī","m"]},
+ {"l":"convenīre","f":"conveniō, convēnī","m":"zusammenkommen, zusammenpassen, besuchen","k":"13","r":["conveniō","convēnī"]},
+ {"l":"vehemēns","f":"vehementis","m":"energisch, heftig","k":"13","r":["vehementis"]},
+ {"l":"alius … alius","f":"–","m":"der eine … der andere","k":"13","r":[]},
+ {"l":"potēns","f":"potentis","m":"mächtig, stark","k":"13","r":["potentis"]},
+ {"l":"atque","f":"~ ac","m":"und, und auch","k":"13","r":[]},
+ {"l":"nōbilis","f":"nōbile","m":"adelig, vornehm, berühmt","k":"13","r":["nōbile"]},
+ {"l":"is","f":"ea, id","m":"dieser, diese, dieses; er, sie, es","k":"13","r":["ea","id"]},
+ {"l":"plūs","f":"plūris","m":"mehr","k":"13","r":["plūris"]},
+ {"l":"quam","f":"–","m":"als, wie","k":"13","r":[]},
+ {"l":"valēre","f":"valeō, valuī","m":"gesund sein, stark sein, Einfluss haben","k":"13","r":["valeō","valuī"]},
+ {"l":"plūs valēre quam","f":"–","m":"mehr gelten als","k":"13","r":[]},
+ {"l":"omnis","f":"omne","m":"jeder, ganz; Pl. alle","k":"13","r":["omne"]},
+ {"l":"praestāre","f":"praestō, praestitī m. Dat.","m":"übertreffen","k":"13","r":["praestō","praestitī"]},
+ {"l":"potius","f":"Adv.","m":"eher, lieber","k":"13","r":[]},
+ {"l":"nūntius","f":"nūntiī m","m":"der Bote, die Nachricht","k":"13","r":["nūntiī","m"]}
+];
+
+const VERW = ['Demonstrativpronomen','Personalpronomen','Possessivpronomen'];
+const TYP = ['Relativsatz','relativer Satzanschluss'];
+
+/* Satzaufgaben: s = Satz, n = Angaben, hl = markierte Wörter, steps = Schritte, tr = Übersetzung, ex = Erklärung
+   click: Wörter anklicken (a = richtige Wörter, "wort#2" = zweites Vorkommen); choice: Antwort wählen (a = Index) */
+const SECTIONS = [
+ {id:'wort', nr:1, name:'Wortschatz', vocab:true},
+
+ {id:'rel', nr:2, name:'Relativpronomen & Satzanschluss', levels:[
+  {info:'Das markierte Relativpronomen bezieht sich auf ein Wort im Satz. Finde dieses Bezugswort.', items:[
+   {s:'Servus, quem dominus dimisit, gaudet.', hl:['quem'], steps:[{t:'click',q:'Klicke das Bezugswort von quem an.',a:['Servus']}],
+    ex:'quem ist Akk. Sg. m. Es stimmt in Numerus und Genus mit servus überein.', tr:'Der Sklave, den der Herr freigelassen hat, freut sich.'},
+   {s:'Milites, qui in Italia pugnant, multa pericula timent.', hl:['qui'], steps:[{t:'click',q:'Klicke das Bezugswort von qui an.',a:['Milites']}],
+    ex:'qui ist hier Nom. Pl. m und passt zu milites.', tr:'Die Soldaten, die in Italien kämpfen, fürchten viele Gefahren.'},
+   {s:'Senatores dona, quae Poeni miserunt, spectant.', hl:['quae'], steps:[{t:'click',q:'Klicke das Bezugswort von quae an.',a:['dona']}],
+    ex:'quae kann f Sg., f Pl. oder n Pl. sein. Hier ist es Akk. Pl. n wie dona.', tr:'Die Senatoren betrachten die Geschenke, die die Punier geschickt haben.'},
+   {s:'Puer, cui Hannibal aurum dedit, gaudet.', hl:['cui'], steps:[{t:'click',q:'Klicke das Bezugswort von cui an.',a:['Puer']}],
+    ex:'cui ist Dat. Sg. (in allen drei Genera gleich) und gehört zu puer.', tr:'Der Junge, dem Hannibal Gold gegeben hat, freut sich.'}
+  ]},
+  {info:'Finde das Relativpronomen selbst, entscheide Relativsatz oder Satzanschluss und bestimme es.', items:[
+   {s:'Romani urbem, quam Hannibal capere voluit, defenderunt.', steps:[
+     {t:'click',q:'Klicke das Relativpronomen an.',a:['quam']},
+     {t:'choice',q:'Leitet es einen Relativsatz ein oder ist es ein relativer Satzanschluss?',o:TYP,a:0},
+     {t:'click',q:'Klicke das Bezugswort an.',a:['urbem']},
+     {t:'choice',q:'Bestimme quam.',o:['Nom. Sg. f','Akk. Sg. f','Abl. Sg. f'],a:1}],
+    ex:'quam ist Akk. Sg. f: Numerus und Genus kommen von urbem, der Kasus vom Relativsatz (Objekt zu capere).', tr:'Die Römer verteidigten die Stadt, die Hannibal erobern wollte.'},
+   {s:'Hannibal milites, quorum virtus magna fuit, laudavit.', steps:[
+     {t:'click',q:'Klicke das Relativpronomen an.',a:['quorum']},
+     {t:'choice',q:'Relativsatz oder Satzanschluss?',o:TYP,a:0},
+     {t:'click',q:'Klicke das Bezugswort an.',a:['milites']},
+     {t:'choice',q:'Bestimme quorum.',o:['Gen. Pl. m','Gen. Pl. f','Nom. Pl. m'],a:0}],
+    ex:'quorum ist Gen. Pl. m: „deren Tapferkeit“.', tr:'Hannibal lobte die Soldaten, deren Tapferkeit groß war.'},
+   {s:'Scipio Hannibalem in Africa vicit. Qui postea patriam relinquere debuit.', steps:[
+     {t:'click',q:'Klicke das Relativpronomen an.',a:['Qui']},
+     {t:'choice',q:'Relativsatz oder Satzanschluss?',o:TYP,a:1},
+     {t:'click',q:'Auf welches Wort bezieht es sich? Klicke es an.',a:['Hannibalem']},
+     {t:'choice',q:'Bestimme Qui.',o:['Nom. Sg. m','Nom. Pl. m','Akk. Sg. m'],a:0}],
+    ex:'Qui steht nach einem Punkt am Satzanfang: relativer Satzanschluss, übersetzt mit „dieser“. Es ist Singular, weil das Prädikat debuit im Singular steht; gemeint ist Hannibal.', tr:'Scipio besiegte Hannibal in Afrika. Dieser musste später die Heimat verlassen.'},
+   {s:'Poeni pacem petiverunt. Quod Romanis placuit.', steps:[
+     {t:'click',q:'Klicke das Relativpronomen an.',a:['Quod']},
+     {t:'choice',q:'Relativsatz oder Satzanschluss?',o:TYP,a:1},
+     {t:'choice',q:'Worauf bezieht sich Quod?',o:['auf pacem','auf den ganzen vorigen Satz','auf Poeni'],a:1},
+     {t:'choice',q:'Bestimme Quod.',o:['Nom. Sg. n','Akk. Sg. n','Nom. Sg. f'],a:0}],
+    ex:'pax ist feminin, Quod aber Neutrum: Es meint den ganzen vorigen Satz („dies“). Quod ist Subjekt zu placuit, also Nominativ.', tr:'Die Punier baten um Frieden. Dies gefiel den Römern.'}
+  ]},
+  {profi:true, info:'Hier wird es knifflig.', items:[
+   {s:'Senatores timent, quod Hannibal ad portas venit; nam periculum, quod omnes vident, ingens est.', steps:[
+     {t:'click',q:'Zweimal steht quod. Klicke das quod an, das ein Relativpronomen ist.',a:['quod#2']},
+     {t:'choice',q:'Was bedeutet das erste quod?',o:['„weil“ (Subjunktion)','„das“ (Relativpronomen)','„dies“ (Satzanschluss)'],a:0}],
+    ex:'Das erste quod hat kein Bezugswort und begründet: „weil“. Das zweite gehört zu periculum (n Sg.): „die“.', tr:'Die Senatoren haben Angst, weil Hannibal vor den Toren steht; denn die Gefahr, die alle sehen, ist gewaltig.'},
+   {s:'Hannibal comites, cum quibus Alpes superavit, semper amavit.', steps:[
+     {t:'click',q:'Klicke das Relativpronomen an.',a:['quibus']},
+     {t:'click',q:'Klicke das Bezugswort an.',a:['comites']},
+     {t:'choice',q:'Bestimme quibus.',o:['Dat. Pl. m','Abl. Pl. m','Abl. Pl. f'],a:1}],
+    ex:'quibus kann Dativ oder Ablativ sein. Nach cum steht der Ablativ: „mit denen“.', tr:'Hannibal liebte die Gefährten, mit denen er die Alpen überwunden hat, immer.'},
+   {s:'Uxor senatoris, cuius filius in proelio pugnavit, lacrimas tenere non potest.', steps:[
+     {t:'click',q:'cuius kann sich auf zwei Wörter beziehen. Klicke beide an.',a:['Uxor','senatoris'],multi:true}],
+    ex:'cuius ist Gen. Sg. und in allen drei Genera gleich. Es kann „deren Sohn“ (die Frau) oder „dessen Sohn“ (der Senator) heißen. Erst der Zusammenhang entscheidet.', tr:'Die Frau des Senators, deren (dessen) Sohn in der Schlacht gekämpft hat, kann die Tränen nicht zurückhalten.'},
+   {s:'Multi hostes Romanos timuerunt. Quorum imperator Scipio fuit.', steps:[
+     {t:'click',q:'Klicke den relativen Satzanschluss an.',a:['Quorum']},
+     {t:'click',q:'Auf welches Wort bezieht er sich? Klicke es an.',a:['Romanos']}],
+    ex:'Quorum (Gen. Pl. m) könnte grammatisch zu hostes oder Romanos passen. Scipio war aber Römer, also: „deren Feldherr“ = der Feldherr der Römer.', tr:'Viele Feinde fürchteten die Römer. Deren Feldherr war Scipio.'}
+  ]}
+ ]},
+
+ {id:'adj', nr:3, name:'Adjektive der 3. Deklination', levels:[
+  {info:'Das markierte Adjektiv gehört zu einem Bezugswort. Klicke es an.', items:[
+   {s:'Imperator milites omnes ad se vocat.', hl:['omnes'], steps:[{t:'click',q:'Klicke das Bezugswort von omnes an.',a:['milites']}],
+    ex:'omnes ist Akk. Pl. m und gehört zu milites.', tr:'Der Feldherr ruft alle Soldaten zu sich.'},
+   {s:'Poeni verbis vehementibus pacem petunt.', hl:['vehementibus'], steps:[{t:'click',q:'Klicke das Bezugswort von vehementibus an.',a:['verbis']}],
+    ex:'vehementibus (Abl. Pl. n) gehört zu verbis – gleicher Kasus, Numerus und Genus, aber andere Endung.', tr:'Die Punier bitten mit heftigen Worten um Frieden.'},
+   {s:'Hannibal cum agmine ingenti per Alpes iter fecit.', hl:['ingenti'], steps:[{t:'click',q:'Klicke das Bezugswort von ingenti an.',a:['agmine']}],
+    ex:'ingenti ist Abl. Sg. – Adjektive der 3. Deklination haben im Ablativ -i, Substantive oft -e (agmine).', tr:'Hannibal marschierte mit einem gewaltigen Heer durch die Alpen.'},
+   {s:'Rex potens Hannibali auxilium dedit.', hl:['potens'], steps:[{t:'click',q:'Klicke das Bezugswort von potens an.',a:['Rex']}],
+    ex:'potens ist Nom. Sg. m und gehört zu rex.', tr:'Ein mächtiger König gab Hannibal Hilfe.'}
+  ]},
+  {info:'Finde alle Adjektive der 3. Deklination. Vorsicht: Es stehen auch Adjektive der a-/o-Deklination im Satz.', items:[
+   {s:'Multi milites nobiles et fortes^1 in magno proelio pugnaverunt.', n:[['fortis, fortis, forte','kräftig, tapfer']], steps:[
+     {t:'click',q:'Klicke alle Adjektive der 3. Deklination an.',a:['nobiles','fortes'],multi:true},
+     {t:'click',q:'Klicke ihr gemeinsames Bezugswort an.',a:['milites']}],
+    ex:'nobiles und fortes gehören zur 3. Deklination; multi und magno zur a-/o-Deklination.', tr:'Viele vornehme und tapfere Soldaten kämpften in einer großen Schlacht.'},
+   {s:'Omnes senatores Romani verba vehementia consulis audiverunt.', steps:[
+     {t:'click',q:'Klicke alle Adjektive der 3. Deklination an.',a:['Omnes','vehementia'],multi:true},
+     {t:'click',q:'Klicke das Bezugswort von vehementia an.',a:['verba']}],
+    ex:'vehementia ist Akk. Pl. n (Endung -ia) wie verba. Romani gehört zur a-/o-Deklination.', tr:'Alle römischen Senatoren hörten die heftigen Worte des Konsuls.'},
+   {s:'Rex potens et nobilis magnam pecuniam habet.', steps:[
+     {t:'click',q:'Klicke alle Adjektive der 3. Deklination an.',a:['potens','nobilis'],multi:true},
+     {t:'click',q:'Klicke das Bezugswort von magnam an.',a:['pecuniam']}],
+    ex:'potens und nobilis gehören zu rex; magnam (a-/o-Deklination) gehört zu pecuniam.', tr:'Der mächtige und berühmte König hat viel Geld.'},
+   {s:'Hannibal milites omnes in periculo ingenti ad se vocavit.', steps:[
+     {t:'click',q:'Klicke alle Adjektive der 3. Deklination an.',a:['omnes','ingenti'],multi:true},
+     {t:'choice',q:'Bestimme ingenti.',o:['Dat. Sg. n','Abl. Sg. n','Nom. Pl. m'],a:1}],
+    ex:'ingenti kann Dat. oder Abl. Sg. sein. Nach in mit periculo („wo?“) ist es Ablativ.', tr:'Hannibal rief in der gewaltigen Gefahr alle Soldaten zu sich.'}
+  ]},
+  {profi:true, info:'Profi: Hier hilft nur genaues Bestimmen.', items:[
+   {s:'Romani agmen ingens Poenorum timuerunt.', steps:[
+     {t:'choice',q:'Bestimme ingens.',o:['Nom. Sg. m','Akk. Sg. n','Gen. Pl. m'],a:1},
+     {t:'click',q:'Klicke das Bezugswort von ingens an.',a:['agmen']}],
+    ex:'agmen ist ein Neutrum. Bei Neutra ist der Akkusativ gleich dem Nominativ: agmen ingens = Akk. Sg. n (Objekt). Poenorum ist ein Genitiv und kann nicht gemeint sein.', tr:'Die Römer fürchteten das gewaltige Heer der Punier.'},
+   {s:'Hannibal cum uxore nobili et liberis patriam reliquit.', hl:['nobili'], steps:[
+     {t:'click',q:'Klicke das Bezugswort von nobili an.',a:['uxore']},
+     {t:'choice',q:'Warum enden uxore und nobili verschieden?',o:['Substantive der 3. Dekl. haben im Abl. Sg. -e, Adjektive der 3. Dekl. -i','nobili ist ein Dativ','uxore ist ein Akkusativ'],a:0}],
+    ex:'KNG-Kongruenz heißt nicht gleiche Endung: uxore nobili ist beides Abl. Sg. f.', tr:'Hannibal verließ mit seiner vornehmen Ehefrau und den Kindern die Heimat.'},
+   {s:'Hannibal omnibus imperatoribus Romanis virtute praestitit.', steps:[
+     {t:'click',q:'Klicke das Bezugswort von omnibus an.',a:['imperatoribus']},
+     {t:'choice',q:'omnibus kann Dativ oder Ablativ Plural sein. Was ist es hier?',o:['Dativ, weil praestare den Dativ verlangt','Ablativ, weil virtute im Ablativ steht'],a:0}],
+    ex:'praestare steht mit dem Dativ: jemanden (Dat.) an etwas (Abl.: virtute) übertreffen.', tr:'Hannibal übertraf alle römischen Feldherren an Tapferkeit.'}
+  ]}
+ ]},
+
+ {id:'is', nr:4, name:'Das Pronomen is, ea, id', levels:[
+  {info:'Wie wird die markierte Form von is, ea, id verwendet?', items:[
+   {s:'Hannibal patriam amavit, sed eam relinquere debuit.', hl:['eam'], steps:[{t:'choice',q:'Wie wird eam verwendet?',o:VERW,a:1}],
+    ex:'eam ersetzt patriam: Personalpronomen „sie“.', tr:'Hannibal liebte die Heimat, aber er musste sie verlassen.'},
+   {s:'Is imperator Romanos multis proeliis vicit.', hl:['Is'], steps:[{t:'choice',q:'Wie wird Is verwendet?',o:VERW,a:0}],
+    ex:'Is steht bei einem Substantiv (imperator): Demonstrativpronomen „dieser“.', tr:'Dieser Feldherr besiegte die Römer in vielen Schlachten.'},
+   {s:'Senatores Hannibalem accusant; verba eorum falsa sunt.', hl:['eorum'], steps:[{t:'choice',q:'Wie wird eorum verwendet?',o:VERW,a:2}],
+    ex:'Der Genitiv eorum zeigt den Besitz an: Possessivpronomen „ihre (Worte)“.', tr:'Die Senatoren klagen Hannibal an; ihre Worte sind falsch.'},
+   {s:'Scipio Poenos vicit et eis pacem dedit.', hl:['eis'], steps:[{t:'choice',q:'Wie wird eis verwendet?',o:VERW,a:1}],
+    ex:'eis ersetzt Poenis: Personalpronomen im Dativ „ihnen“.', tr:'Scipio besiegte die Punier und gab ihnen Frieden.'}
+  ]},
+  {info:'Bestimme die Verwendung und die Form. Achtung: Viele Formen sind mehrdeutig.', items:[
+   {s:'Ea dona Hannibali non placent.', hl:['Ea'], steps:[
+     {t:'choice',q:'Wie wird Ea verwendet?',o:VERW,a:0},
+     {t:'choice',q:'Bestimme Ea.',o:['Nom. Sg. f','Nom. Pl. n','Abl. Sg. f'],a:1}],
+    ex:'ea kann Nom. Sg. f oder Nom./Akk. Pl. n sein. Hier gehört es zu dona (n Pl.).', tr:'Diese Geschenke gefallen Hannibal nicht.'},
+   {s:'Pater filium vocat et ei aurum dat.', hl:['ei'], steps:[
+     {t:'choice',q:'Wie wird ei verwendet?',o:VERW,a:1},
+     {t:'choice',q:'Bestimme ei.',o:['Dat. Sg. m','Nom. Pl. m','Abl. Sg. m'],a:0}],
+    ex:'ei kann Dat. Sg. oder Nom. Pl. m sein. Hier: wem gibt der Vater Gold? Dem Sohn → Dat. Sg.', tr:'Der Vater ruft den Sohn und gibt ihm Gold.'},
+   {s:'Milites Hannibalem amaverunt. Ei milites cum eo per Alpes iter fecerunt.', hl:['Ei','eo'], steps:[
+     {t:'choice',q:'Wie wird Ei verwendet?',o:VERW,a:0},
+     {t:'choice',q:'Bestimme Ei.',o:['Dat. Sg. m','Nom. Pl. m'],a:1},
+     {t:'choice',q:'Wie wird eo verwendet?',o:VERW,a:1}],
+    ex:'Ei milites: Demonstrativpronomen, Nom. Pl. m („diese Soldaten“). cum eo: Personalpronomen im Ablativ („mit ihm“ = mit Hannibal).', tr:'Die Soldaten liebten Hannibal. Diese Soldaten marschierten mit ihm durch die Alpen.'},
+   {s:'Hannibal clarus est; virtutem eius etiam Romani laudant.', hl:['eius'], steps:[
+     {t:'choice',q:'Wie wird eius verwendet?',o:VERW,a:2},
+     {t:'choice',q:'Wen meint eius?',o:['Hannibal','die Römer'],a:0}],
+    ex:'eius ist Gen. Sg. und meint Hannibal: „seine Tapferkeit“. Die Römer wären Plural (eorum).', tr:'Hannibal ist berühmt; seine Tapferkeit loben sogar die Römer.'}
+  ]},
+  {profi:true, info:'Profi: eius oder suus? Bezieht sich das Pronomen auf das Subjekt, steht suus (reflexiv).', items:[
+   {s:'Hannibal patriam ___ amavit.', steps:[{t:'choice',q:'Was passt in die Lücke?',o:['suam','eius'],a:0}],
+    ex:'Hannibal liebt seine eigene Heimat, er ist Subjekt: reflexiv → suam.', tr:'Hannibal liebte seine Heimat.'},
+   {s:'Scipio Hannibalem vicit, sed virtutem ___ laudavit.', steps:[{t:'choice',q:'Gemeint ist Hannibals Tapferkeit. Was passt?',o:['suam','eius'],a:1}],
+    ex:'Subjekt ist Scipio. Hannibal ist nicht Subjekt, also nicht reflexiv → eius.', tr:'Scipio besiegte Hannibal, aber er lobte dessen Tapferkeit.'},
+   {s:'Pater filiis ___ dona dat.', steps:[{t:'choice',q:'Der Vater beschenkt seine eigenen Söhne. Was passt?',o:['suis','eius'],a:0}],
+    ex:'Die Söhne gehören zum Subjekt pater: reflexiv → suis (Dat. Pl. wie filiis).', tr:'Der Vater gibt seinen Söhnen Geschenke.'},
+   {s:'Romani Hannibalem timent; nam virtutem ___ bene sciunt.', steps:[{t:'choice',q:'Gemeint ist Hannibals Tapferkeit. Was passt?',o:['suam','eius'],a:1}],
+    ex:'Subjekt sind die Römer; Hannibal ist nicht Subjekt → eius.', tr:'Die Römer fürchten Hannibal; denn sie kennen seine Tapferkeit gut.'}
+  ]}
+ ]},
+
+ {id:'aci', nr:5, name:'AcI', levels:[
+  {info:'Wähle die richtige Übersetzung. Ein AcI wird meist mit „dass“ übersetzt.', items:[
+   {s:'Senator dicit Hannibalem ad portas esse.', steps:[{t:'choice',shuf:true,q:'Welche Übersetzung stimmt?',o:['Der Senator sagt, dass Hannibal vor den Toren steht.','Der Senator sagt Hannibal, dass er vor den Toren steht.','Hannibal sagt dem Senator, dass er vor den Toren steht.'],a:0}],
+    ex:'Kopfverb bzw. Trägerverb dicit, Subjektsakkusativ Hannibalem, Infinitiv esse.'},
+   {s:'Video milites ex urbe currere.', steps:[{t:'choice',shuf:true,q:'Welche Übersetzung stimmt?',o:['Ich sehe, dass die Soldaten aus der Stadt laufen.','Die Soldaten sehen, dass ich aus der Stadt laufe.','Ich sehe die Soldaten und laufe aus der Stadt.'],a:0}],
+    ex:'Kopfverb bzw. Trägerverb video, Subjektsakkusativ milites, Infinitiv currere.'},
+   {s:'Romani putant Poenos hostes esse.', steps:[{t:'choice',shuf:true,q:'Welche Übersetzung stimmt?',o:['Die Römer glauben, dass die Punier Feinde sind.','Die Punier glauben, dass die Römer Feinde sind.','Die Römer sind die Feinde der Punier.'],a:0}],
+    ex:'Subjektsakkusativ ist Poenos, hostes ist Prädikatsnomen zu esse.'},
+   {s:'Puer audit servos clamare.', steps:[{t:'choice',shuf:true,q:'Welche Übersetzung stimmt?',o:['Der Junge hört, dass die Sklaven schreien.','Die Sklaven hören, dass der Junge schreit.','Der Junge schreit und hört die Sklaven.'],a:0}],
+    ex:'Auch „Der Junge hört die Sklaven schreien“ ist richtig.'}
+  ]},
+  {info:'Zerlege den AcI: Kopfverb bzw. Trägerverb, Subjektsakkusativ, Infinitiv.', items:[
+   {s:'Multi homines Hannibalem imperatorem clarum esse putant.', steps:[
+     {t:'click',q:'Klicke das Kopfverb bzw. Trägerverb an.',a:['putant']},
+     {t:'click',q:'Klicke den Subjektsakkusativ an.',a:['Hannibalem']},
+     {t:'click',q:'Klicke den Infinitiv an.',a:['esse']}],
+    ex:'imperatorem clarum ist Prädikatsnomen im AcI, nicht Subjektsakkusativ.', tr:'Viele Menschen glauben, dass Hannibal ein berühmter Feldherr ist.'},
+   {s:'Senatores sciunt hostes urbem petere.', steps:[
+     {t:'click',q:'Klicke das Kopfverb bzw. Trägerverb an.',a:['sciunt']},
+     {t:'click',q:'Klicke den Subjektsakkusativ an.',a:['hostes']},
+     {t:'click',q:'Klicke den Infinitiv an.',a:['petere']}],
+    ex:'hostes könnte auch Nominativ sein, aber das Subjekt von sciunt ist senatores.', tr:'Die Senatoren wissen, dass die Feinde die Stadt angreifen.'},
+   {s:'Scipio videt Poenos pacem petere.', steps:[
+     {t:'click',q:'Klicke das Kopfverb bzw. Trägerverb an.',a:['videt']},
+     {t:'click',q:'Klicke den Subjektsakkusativ an.',a:['Poenos']},
+     {t:'click',q:'Klicke den Infinitiv an.',a:['petere']}],
+    ex:'Im AcI stehen zwei Akkusative: Poenos ist Subjektsakkusativ, pacem das Objekt.', tr:'Scipio sieht, dass die Punier um Frieden bitten.'},
+   {s:'Uxor senatoris nuntium venire videt.', steps:[
+     {t:'click',q:'Klicke das Kopfverb bzw. Trägerverb an.',a:['videt']},
+     {t:'click',q:'Klicke den Subjektsakkusativ an.',a:['nuntium']},
+     {t:'click',q:'Klicke den Infinitiv an.',a:['venire']}],
+    ex:'Das Kopfverb bzw. Trägerverb steht hier am Ende.', tr:'Die Frau des Senators sieht, dass der Bote kommt.'}
+  ]},
+  {profi:true, info:'Profi: Zeitverhältnis im AcI.', items:[
+   {s:'Romani audiunt Hannibalem Alpes superavisse.', steps:[{t:'choice',shuf:true,q:'Welche Übersetzung stimmt?',o:['Die Römer hören, dass Hannibal die Alpen überwunden hat.','Die Römer hören, dass Hannibal die Alpen überwindet.','Hannibal hört, dass die Römer die Alpen überwunden haben.'],a:0}],
+    ex:'superavisse ist Infinitiv Perfekt: vorzeitig.'},
+   {s:'Senatores sciunt Poenos multos milites in Italiam misisse.', steps:[{t:'choice',shuf:true,q:'Welche Übersetzung stimmt?',o:['Die Senatoren wissen, dass die Punier viele Soldaten nach Italien geschickt haben.','Die Senatoren wissen, dass die Punier viele Soldaten nach Italien schicken.','Die Punier wissen, dass die Senatoren viele Soldaten nach Italien geschickt haben.'],a:0}],
+    ex:'misisse ist Infinitiv Perfekt: vorzeitig.'}
+  ]}
+ ]},
+
+ {id:'ueb', nr:6, name:'Übersetzen mit System', levels:[
+  {info:'Erst das Prädikat, dann das Subjekt, dann der Rest. Übersetze danach selbst und vergleiche.', items:[
+   {s:'Hannibal milites per Alpes ducit.', steps:[
+     {t:'click',q:'Klicke das Prädikat an.',a:['ducit']},
+     {t:'click',q:'Klicke das Subjekt an.',a:['Hannibal']},
+     {t:'click',q:'Klicke das Akkusativobjekt an.',a:['milites']}],
+    tr:'Hannibal führt die Soldaten durch die Alpen.'},
+   {s:'Romani Poenis pacem dant.', steps:[
+     {t:'click',q:'Klicke das Prädikat an.',a:['dant']},
+     {t:'click',q:'Klicke das Subjekt an.',a:['Romani']},
+     {t:'click',q:'Klicke das Dativobjekt an.',a:['Poenis']}],
+    tr:'Die Römer geben den Puniern Frieden.'},
+   {s:'Post proelium senatores in forum veniunt.', steps:[
+     {t:'click',q:'Klicke das Prädikat an.',a:['veniunt']},
+     {t:'click',q:'Klicke das Subjekt an.',a:['senatores']},
+     {t:'click',q:'Klicke alle Wörter der präpositionalen Ausdrücke an.',a:['Post','proelium','in','forum'],multi:true}],
+    tr:'Nach der Schlacht kommen die Senatoren auf das Forum.'},
+   {s:'Uxor imperatoris lacrimas tenere non potest.', steps:[
+     {t:'click',q:'Klicke das Prädikat mit seinem Infinitiv an (zwei Wörter).',a:['potest','tenere'],multi:true},
+     {t:'click',q:'Klicke das Subjekt an.',a:['Uxor']}],
+    tr:'Die Ehefrau des Feldherrn kann die Tränen nicht zurückhalten.'}
+  ]},
+  {info:'Was ist Hauptsatz, was Gliedsatz? Finde Einleitewort und Prädikate.', items:[
+   {s:'Postquam Hannibal Alpes superavit, Romani timuerunt.', steps:[
+     {t:'click',q:'Klicke das Wort an, das den Gliedsatz einleitet.',a:['Postquam']},
+     {t:'click',q:'Klicke das Prädikat des Gliedsatzes an.',a:['superavit']},
+     {t:'click',q:'Klicke das Prädikat des Hauptsatzes an.',a:['timuerunt']}],
+    tr:'Nachdem Hannibal die Alpen überwunden hatte, bekamen die Römer Angst.'},
+   {s:'Senatores, quia hostes urbem petunt, consulunt.', steps:[
+     {t:'click',q:'Klicke das Wort an, das den Gliedsatz einleitet.',a:['quia']},
+     {t:'click',q:'Klicke das Prädikat des Gliedsatzes an.',a:['petunt']},
+     {t:'click',q:'Klicke das Prädikat des Hauptsatzes an.',a:['consulunt']}],
+    tr:'Die Senatoren beraten sich, weil die Feinde die Stadt angreifen.'},
+   {s:'Hannibal, qui Romanos multis proeliis vicit, Romam non petit.', steps:[
+     {t:'click',q:'Klicke das Wort an, das den Gliedsatz einleitet.',a:['qui']},
+     {t:'click',q:'Klicke das Prädikat des Gliedsatzes an.',a:['vicit']},
+     {t:'click',q:'Klicke das Prädikat des Hauptsatzes an.',a:['petit']}],
+    tr:'Hannibal, der die Römer in vielen Schlachten besiegt hat, greift Rom nicht an.'},
+   {s:'Dum Poeni in Italia pugnant, Scipio in Africam venit.', steps:[
+     {t:'click',q:'Klicke das Wort an, das den Gliedsatz einleitet.',a:['Dum']},
+     {t:'click',q:'Klicke das Prädikat des Gliedsatzes an.',a:['pugnant']},
+     {t:'click',q:'Klicke das Prädikat des Hauptsatzes an.',a:['venit']}],
+    tr:'Während die Punier in Italien kämpften, kam Scipio nach Afrika.'}
+  ]},
+  {profi:true, info:'Profi: Prüfe die Aussagen zum Text.', items:[
+   {s:'Post bellum Hannibal in patria manere non potuit, quia inimici^1 eum accusaverunt. Itaque ad regem Antiochum^2 venit, cui auxilium dedit. Romani autem eum semper timuerunt.',
+    n:[['inimicus, inimica, inimicum','feindlich; Subst. der Feind'],['Antiochus, Antiochi m','Antiochus (König von Syrien)']],
+    steps:[
+     {t:'choice',q:'„Hannibal durfte nach dem Krieg in seiner Heimat bleiben.“ Richtig oder falsch?',o:['richtig','falsch'],a:1}],
+    ex:'Korrektur: Hannibal konnte nicht in der Heimat bleiben, weil seine Feinde ihn anklagten.'},
+   {s:'Post bellum Hannibal in patria manere non potuit, quia inimici^1 eum accusaverunt. Itaque ad regem Antiochum^2 venit, cui auxilium dedit. Romani autem eum semper timuerunt.',
+    n:[['inimicus, inimica, inimicum','feindlich; Subst. der Feind'],['Antiochus, Antiochi m','Antiochus (König von Syrien)']],
+    steps:[
+     {t:'choice',q:'„Hannibal half einem König.“ Richtig oder falsch?',o:['richtig','falsch'],a:0}],
+    ex:'cui bezieht sich auf regem Antiochum: Hannibal leistete dem König Hilfe.',
+    tr:'Nach dem Krieg konnte Hannibal nicht in der Heimat bleiben, weil seine Feinde ihn anklagten. Deshalb kam er zu König Antiochus, dem er Hilfe leistete. Die Römer aber fürchteten ihn immer.'}
+  ]}
+ ]}
+];
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function base(s){return String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function words(s){return base(s).replace(/[^a-z]+/g,' ').trim().split(/\s+/).filter(Boolean)}
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+let store={};try{store=JSON.parse(localStorage.getItem('fit1213')||'{}')}catch(e){store={}}
+function save(){try{localStorage.setItem('fit1213',JSON.stringify(store))}catch(e){}}
+
+/* ---------- Navigation ---------- */
+let sec=SECTIONS[0], lvl=0, vpool='12';
+function renderNav(){
+  $('#secs').innerHTML=SECTIONS.map(s=>`<button class="sec" data-id="${s.id}" aria-pressed="${s===sec}"><b>${s.nr}</b><span>${esc(s.name)}</span><span class="dots">${store[s.id]?'✓':''}</span></button>`).join('');
+  $('#secs').querySelectorAll('.sec').forEach(b=>b.onclick=()=>{sec=SECTIONS.find(s=>s.id===b.dataset.id);start()});
+  const sub=$('#sub');
+  if(sec.vocab){sub.innerHTML='<span class="hint">Wörter aus:</span>'+[['12','Textlexikon L 12'],['13','L 13, S. 162'],['mix','gemischt']].map(([k,t])=>`<button class="chip" data-p="${k}" aria-pressed="${vpool===k}">${t}</button>`).join('');
+    sub.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{vpool=b.dataset.p;start()})}
+  else sub.innerHTML='';
+}
+function start(){renderNav(); if(sec.vocab)startVocab(); else startSent()}
+function topBar(i,n,label){return `<div class="top"><span>${label}</span><span>${Math.min(i+1,n)} / ${n}</span></div><div class="bar"><i style="width:${Math.round(i/n*100)}%"></i></div>`}
+const LV=['Stufe 1','Stufe 2','Profi ★'];
+function markDone(){store[sec.id]=1;save();renderNav()}
+
+/* ---------- Satzaufgaben ---------- */
+let S;
+function tokens(s){return s.split(' ').map(raw=>{const m=raw.match(/^(.*?)\^(\d)(.*)$/);const disp=m?m[1]+'<sup>'+m[2]+'</sup>'+m[3]:esc(raw);const clean=raw.replace(/\^\d/,'').replace(/[„“"!?.,:;]/g,'');return{raw,disp,clean}})}
+function resolve(toks,list){return list.map(w=>{const [word,occ]=w.split('#');let n=0;for(let i=0;i<toks.length;i++){if(toks[i].clean.toLowerCase()===word.toLowerCase()){n++;if(n===(+occ||1))return i}}console.warn('not found',w);return -1})}
+function startSent(){
+  const items=[];sec.levels.forEach(L=>L.items.forEach(it=>items.push(Object.assign({},it,{info:L.info.replace(/^Profi: */,'')}))));
+  S={items,pos:0,right:0,wrong:[]};
+  drawItem();
+}
+function drawItem(){
+  if(S.pos>=S.items.length)return summarySent();
+  const it=S.items[S.pos];
+  const toks=tokens(it.s), hl=new Set(resolve(toks,it.hl||[]));
+  const st={step:0,ok:true,sel:new Set(),log:[],marks:{}};
+  const stage=$('#stage');
+  const draw=()=>{
+    const step=it.steps[st.step];
+    const clickable=step&&step.t==='click'&&!st.checked;
+    const sentence=toks.map((t,i)=>{const cls=['w'];if(hl.has(i))cls.push('hl');if(st.sel.has(i))cls.push('sel');if(st.marks[i])cls.push(st.marks[i]);
+      return clickable?`<button class="${cls.join(' ')}" data-i="${i}">${t.disp}</button>`:`<span class="${cls.join(' ')}">${t.disp}</span>`}).join(' ');
+    const notes=(it.n||[]).map((x,i)=>`<span><sup>${i+1}</sup> <span class="latin">${esc(x[0])}</span> ${esc(x[1])}</span>`).join(' · ');
+    let body='';
+    if(step){
+      body+=`<div class="q">${esc(step.q)}</div>`;
+      if(step.t==='choice'){
+        if(!step._o){const idx=step.o.map((_,i)=>i);step._o=step.shuf?shuffle(idx):idx}
+        body+=`<div class="opts">${step._o.map(i=>`<button class="opt" data-o="${i}">${esc(step.o[i])}</button>`).join('')}</div>`;
+      } else body+=`<div class="actions"><button class="btn" id="chk" ${st.sel.size?'':'disabled'}>Prüfen</button></div>`;
+    }
+    const log=st.log.length?`<div class="done-steps">${st.log.map(l=>`<span class="${l.ok?'ok':'no'}">${l.ok?'✓':'✗'} ${esc(l.text)}</span>`).join('')}</div>`:'';
+    let fin='';
+    if(!step){
+      fin=`<div class="fb ${st.ok?'ok':'no'}"><b>${st.ok?'Alles richtig!':'Schau dir die Lösung an.'}</b>${it.ex?`<span>${esc(it.ex)}</span>`:''}</div>`+
+        (it.tr?`<div id="trbox"><button class="btn ghost" id="showtr">Übersetze selbst – dann hier vergleichen</button></div>`:'')+
+        `<div class="actions"><button class="btn" id="next">${S.pos+1<S.items.length?'Nächster Satz':'Auswertung'}</button></div>`;
+    }
+    stage.innerHTML=topBar(S.pos,S.items.length,`${sec.nr}. ${esc(sec.name)}`)+
+      `<p class="info">${esc(it.info)}</p><div class="sent">${sentence}</div>${notes?`<div class="notes">${notes}</div>`:''}${log}${body}${fin}`;
+    if(clickable){
+      stage.querySelectorAll('button.w').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+        if(step.multi){st.sel.has(i)?st.sel.delete(i):st.sel.add(i)}else{st.sel=new Set([i])}draw()});
+      $('#chk').onclick=()=>checkClick(step);
+    }
+    if(step&&step.t==='choice')stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const o=+b.dataset.o, ok=o===step.a; if(!ok)st.ok=false;
+      stage.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const xo=+x.dataset.o;if(xo===step.a)x.classList.add('right');else if(xo===o)x.classList.add('wrong')});
+      st.log.push({ok,text:step.q+' → '+step.o[step.a]});
+      setTimeout(()=>{st.step++;draw()},ok?650:1500);
+    });
+    if(!step){
+      const tb=$('#showtr');if(tb)tb.onclick=()=>{$('#trbox').innerHTML=`<div class="fb neutral"><b>Musterübersetzung</b><span class="tr">${esc(it.tr)}</span></div>`};
+      $('#next').onclick=()=>{if(st.ok)S.right++;else S.wrong.push(it);S.pos++;drawItem()};
+    }
+  };
+  const checkClick=step=>{
+    const target=new Set(resolve(toks,step.a));
+    let ok;
+    if(step.beleg){ok=st.sel.size>0&&[...st.sel].every(i=>target.has(i));}
+    else ok=st.sel.size===target.size&&[...st.sel].every(i=>target.has(i));
+    if(!ok)st.ok=false;
+    st.marks={};
+    st.sel.forEach(i=>st.marks[i]=target.has(i)?'right':'wrong');
+    target.forEach(i=>{if(!st.sel.has(i))st.marks[i]=(step.beleg&&ok)?'right':'missed'});
+    st.log.push({ok,text:step.q+' → '+[...target].sort((a,b)=>a-b).map(i=>toks[i].clean).join(', ')});
+    st.checked=true;st.sel=new Set();draw();
+    setTimeout(()=>{st.checked=false;st.marks={};st.step++;draw()},ok?900:2200);
+  };
+  draw();
+}
+function summarySent(){
+  markDone();
+  const n=S.items.length, w=S.wrong;
+  const ni=SECTIONS.indexOf(sec)+1, next=ni<SECTIONS.length?`<button class="btn" id="up">Weiter mit ${SECTIONS[ni].nr}. ${esc(SECTIONS[ni].name)}</button>`:'';
+  $('#stage').innerHTML=`<div class="top"><span>${sec.nr}. ${esc(sec.name)}</span><span>fertig</span></div>
+   <div class="summary" style="display:flex;flex-direction:column;gap:12px"><div><div class="score">${S.right} / ${n}</div><span class="hint">Sätze ohne Fehler</span></div>
+   ${w.length?`<div><b>Diese Sätze solltest du dir noch einmal ansehen:</b><ul>${w.map(it=>`<li class="latin">${esc(it.s.replace(/\^\d/g,''))}</li>`).join('')}</ul></div>`:'<div class="fb ok"><b>Ohne Fehler. Stark!</b></div>'}
+   <div class="actions">${next}<button class="btn ghost" id="again">Noch einmal</button></div></div>`;
+  if($('#up'))$('#up').onclick=()=>{sec=SECTIONS[ni];start()};
+  $('#again').onclick=()=>start();
+}
+
+/* ---------- Wortschatz ---------- */
+const lernform=v=>{if(!v.f||v.f==='–')return v.l;const lat=v.r.some(x=>!['m','f','n','Abl','Akk'].includes(x));return v.l+(lat?', ':' ')+v.f};
+const STRIP=new Set(['pl','subst','sg','jdm','jd','etw','etwas','wo','wohin']);
+const ART=new Set(['der','die','das','den','dem','des','ein','eine','einen','einem','einer']);
+function splitTop(s){const out=[];let d=0,cur='';for(const ch of s){if(ch==='(')d++;if(ch===')')d--;if(d===0&&/[,;]/.test(ch)){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(x=>x.trim()).filter(Boolean)}
+function meaningItems(m){return splitTop(m).map(it=>{const a=words(it.replace(/\([^)]*\)/g,' ')).filter(w=>!STRIP.has(w)&&!ART.has(w));const b=words(it.replace(/[()]/g,'')).filter(w=>!STRIP.has(w)&&!ART.has(w));return{label:it,vars:[a,b].filter(v=>v.length)}}).filter(i=>i.vars.length)}
+const wEq=(a,b)=>a===b||(a.length>=5&&b.length>=5&&lev(a,b)<=1);
+function containsSeq(h,n){outer:for(let i=0;i+n.length<=h.length;i++){for(let j=0;j<n.length;j++)if(!wEq(h[i+j],n[j]))continue outer;return true}return false}
+function checkMeanings(v,input){const raw=words(input).filter(w=>!STRIP.has(w)&&!ART.has(w));const items=meaningItems(v.m);const missing=items.filter(it=>!it.vars.some(vv=>containsSeq(raw,vv)));return{missing,total:items.length}}
+function checkForms(v,input){const t=new Set(words(input));return v.r.filter(r=>{const n=base(r);if(n==='abl')return!(t.has('abl')||t.has('ablativ'));if(n==='akk')return!(t.has('akk')||t.has('akkusativ'));return!t.has(n)})}
+function pool(){const p=vpool==='12'?VOCAB12:vpool==='13'?L13:VOCAB12.concat(L13);return p}
+let V;
+function startVocab(){
+  const p=shuffle(pool());
+  const mean=p.slice(8,16), form=shuffle(p).filter(v=>v.r.length&&!v.r.every(x=>['Abl','Akk'].includes(x))).slice(0,6);
+  V={list:mean.map(v=>({v,form:false})).concat(form.map(v=>({v,form:true}))),pos:0,right:0,wrong:[]};
+  startMatch(p.slice(0,8));
+}
+function startMatch(items){
+  const s={left:shuffle(items.map((_,i)=>i)),right:shuffle(items.map((_,i)=>i)),selL:null,selR:null,done:new Set(),err:0};
+  const draw=()=>{
+    const fin=s.done.size===items.length;
+    $('#stage').innerHTML=`<div class="top"><span>1. Wortschatz · Teil 1: Zuordnen</span><span>${s.done.size} / ${items.length} · Fehlversuche: ${s.err}</span></div><div class="bar"><i style="width:${Math.round(s.done.size/items.length*100)}%"></i></div>
+    <p class="info">Tippe links ein lateinisches Wort und rechts die passende Bedeutung an.</p>
+    <div class="match"><div class="col">${s.left.map(i=>`<button class="tile lat${s.done.has(i)?' done':''}${s.selL===i?' sel':''}" data-s="L" data-i="${i}" ${s.done.has(i)?'disabled':''}>${esc(lernform(items[i]))}</button>`).join('')}</div>
+    <div class="col">${s.right.map(i=>`<button class="tile${s.done.has(i)?' done':''}${s.selR===i?' sel':''}" data-s="R" data-i="${i}" ${s.done.has(i)?'disabled':''}>${esc(items[i].m)}</button>`).join('')}</div></div>`+
+    (fin?`<div class="fb ${s.err<=2?'ok':'no'}"><b>Alle ${items.length} Paare zugeordnet, ${s.err} Fehlversuch${s.err===1?'':'e'}.</b><span>Jetzt wird es schwerer: Du tippst die Bedeutungen selbst ein.</span></div><div class="actions"><button class="btn" id="up">Weiter</button></div>`:'');
+    $('#stage').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.dataset.s==='L')s.selL=i;else s.selR=i;
+      if(s.selL!==null&&s.selR!==null){if(s.selL===s.selR){s.done.add(s.selL);s.selL=s.selR=null;draw()}else{s.err++;const l=s.selL,r=s.selR;s.selL=s.selR=null;draw();
+        document.querySelector(`.tile[data-s="L"][data-i="${l}"]`).classList.add('err');document.querySelector(`.tile[data-s="R"][data-i="${r}"]`).classList.add('err')}}else draw()});
+    if(fin){$('#up').onclick=()=>drawV()}
+  };
+  draw();
+}
+function drawV(){
+  if(V.pos>=V.list.length)return summaryV();
+  const {v,form}=V.list[V.pos];
+  const n=meaningItems(v.m).length;
+  $('#stage').innerHTML=topBar(V.pos,V.list.length,`1. Wortschatz · ${form?'Teil 3: Lernform und Bedeutungen':'Teil 2: Bedeutungen'}`)+
+   `<p class="info">${form?'Ergänze die Lernform (alle weiteren Formen) und nenne alle Bedeutungen.':'Nenne alle Bedeutungen. Lass dich danach auch von jemandem abfragen!'}</p>
+   <div><span class="latin big">${esc(form?v.l:lernform(v))}</span></div>
+   ${form?`<div class="field"><label for="inf">Weitere Formen</label><input type="text" id="inf" autocomplete="off" autocapitalize="off" spellcheck="false"><small>z. B. Genitiv und Geschlecht, Stammformen oder weitere Endungen – mit Komma trennen</small></div>`:''}
+   <div class="field"><label for="inm">Alle Bedeutungen <span class="hint">(${n===1?'1 Bedeutung':n+' Bedeutungen'})</span></label><input type="text" id="inm" autocomplete="off" spellcheck="false"><small>Mit Komma trennen. Artikel sind freiwillig.</small></div>
+   <div id="fb"></div><div class="actions"><button class="btn" id="chk">Prüfen</button></div>`;
+  const first=$('#inf')||$('#inm');first.focus();
+  let checked=false;
+  $('#stage').querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#chk').click()}});
+  $('#chk').onclick=()=>{
+    if(checked){V.pos++;return drawV()}
+    checked=true;
+    const fm=form?checkForms(v,$('#inf').value):[];const mr=checkMeanings(v,$('#inm').value);
+    const ok=!fm.length&&!mr.missing.length;
+    if(form)$('#inf').className=fm.length?'no':'ok';$('#inm').className=mr.missing.length?'no':'ok';
+    if(ok)V.right++;else V.wrong.push(v);
+    const parts=[];if(fm.length)parts.push(`Bei den Formen fehlt: <span class="miss">${fm.map(esc).join(', ')}</span>`);
+    if(mr.missing.length)parts.push(`Es fehlen ${mr.missing.length} von ${mr.total} Bedeutungen: <span class="miss">${mr.missing.map(x=>esc(x.label)).join(', ')}</span>`);
+    $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Richtig, alles vollständig.':'Noch nicht vollständig.'}</b>${parts.map(p=>`<span>${p}</span>`).join('')}<span class="latin">${esc(lernform(v))} · ${esc(v.m)}</span></div>`;
+    $('#chk').textContent='Weiter';$('#chk').focus();
+  };
+}
+function summaryV(){
+  markDone();
+  $('#stage').innerHTML=`<div class="top"><span>1. Wortschatz</span><span>fertig</span></div>
+  <div class="summary" style="display:flex;flex-direction:column;gap:12px"><div><div class="score">${V.right} / ${V.list.length}</div><span class="hint">Wörter in Teil 2 und 3 vollständig gewusst</span></div>
+  ${V.wrong.length?`<div><b>Diese Wörter solltest du noch einmal lernen:</b><ul>${V.wrong.map(v=>`<li><span class="latin">${esc(lernform(v))}</span> · ${esc(v.m)}</li>`).join('')}</ul></div>`:'<div class="fb ok"><b>Ohne Fehler. Sehr gut!</b></div>'}
+  <div class="actions"><button class="btn" id="again">Neue Wörter</button><button class="btn ghost" id="up">Weiter mit 2. ${esc(SECTIONS[1].name)}</button></div></div>`;
+  $('#again').onclick=()=>start();$('#up').onclick=()=>{sec=SECTIONS[1];start()};
+}
+start();
+</script>
+</body>
+</html>
